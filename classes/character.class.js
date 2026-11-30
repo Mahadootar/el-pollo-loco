@@ -10,8 +10,8 @@ class Character extends MoveableObject {
   offset = {
     top: 120,
     bottom: 10,
-    right: 30,
-    left: 40,
+    right: 40,
+    left: 45,
   };
   IMAGES_WALKING = [
     "img/2_character_pepe/2_walk/W-21.png",

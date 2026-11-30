@@ -6,6 +6,13 @@ class Coins extends MoveableObject {
   height = 100;
   IMAGES_COINS = ["img/8_coin/coin_1.png", "img/8_coin/coin_2.png"];
 
+  offset = {
+    top: 35,
+    bottom: 35,
+    left: 35,
+    right: 35,
+  };
+
   /**
    * Places the coin and starts the animation.
    * @param {number} x - Position (x).

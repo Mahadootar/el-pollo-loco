@@ -8,8 +8,8 @@ class Chicken extends MoveableObject {
   offset = {
     top: 8,
     bottom: 8,
-    left: 8,
-    right: 8,
+    left: 15,
+    right: 15,
   };
   IMAGES_WALKING = [
     "img/3_enemies_chicken/chicken_normal/1_walk/1_w.png",

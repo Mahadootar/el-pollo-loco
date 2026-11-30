@@ -7,6 +7,7 @@ body {
   margin: 0;
   background-image: url(img/5_background/bg2.png);
   min-height: 100vh;
+  min-height: 100dvh;
   background-size: cover;
   background-repeat: no-repeat;
   display: flex;
@@ -431,7 +432,7 @@ kbd {
 
 /* ---------- Handy quer (niedriger Bildschirm) ---------- */
 
-@media only screen and (max-height: 480px) {
+@media only screen and (max-height: 600px) {
   h1 {
     display: none;
   }
@@ -442,6 +443,7 @@ kbd {
 
   .game-container {
     height: 100vh;
+    height: 100dvh;
     width: auto;
     aspect-ratio: 3 / 2;
   }

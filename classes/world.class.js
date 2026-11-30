@@ -17,6 +17,7 @@ class World {
   totalCoins = this.level.coins.length;
   totalBottles = this.level.bottles.length;
   collectedBottles = 0;
+  wasThrowKeyPressed = false;
 
   /**
    * Creates the world and starts drawing and all checks.
@@ -98,7 +99,7 @@ class World {
    * Throws a bottle in the direction Pepe is looking, if D is pressed and he has a bottle.
    */
   checkThrowableObject() {
-    if (this.keyboard.D && this.collectedBottles > 0) {
+    if (this.canThrow()) {
       let toLeft = this.character.otherDirection;
       let startX = toLeft ? this.character.x : this.character.x + 100;
       let bottle = new ThrowableObject(startX, this.character.y + 100, toLeft);
@@ -107,6 +108,13 @@ class World {
       this.updateBottleBar();
       playSound("throw");
     }
+    this.wasThrowKeyPressed = this.keyboard.D;
+  }
+
+  canThrow() {
+    return (
+      this.keyboard.D && this.collectedBottles > 0 && !this.wasThrowKeyPressed
+    );
   }
 
   /**

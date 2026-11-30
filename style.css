@@ -176,7 +176,7 @@ canvas {
 /* ---------- Dialog mit der Spielanleitung ---------- */
 
 .help-dialog {
-  width: min(520px, 90vw);
+  width: min(620px, 90vw);
   max-height: 85vh;
   padding: 0;
   border: none;
@@ -197,16 +197,19 @@ canvas {
 
 .help-content h2 {
   margin-top: 0;
+  font-size: 32px;
 }
 
 .help-content h3 {
-  margin: 16px 0 6px;
+  margin: 18px 0 6px;
+  font-size: 24px;
 }
 
 .help-content p {
   margin: 0;
   font-family: sans-serif;
-  line-height: 1.4;
+  font-size: 18px;
+  line-height: 1.5;
 }
 
 .help-close {
@@ -229,6 +232,7 @@ canvas {
   gap: 8px;
   margin-bottom: 8px;
   font-family: sans-serif;
+  font-size: 18px;
 }
 
 kbd {
@@ -306,7 +310,7 @@ kbd {
 .help-impressum {
   color: white;
   font-family: sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   cursor: pointer;
 }
 
@@ -321,8 +325,9 @@ kbd {
 
 .help-impressum {
   display: inline-block;
-  margin-top: 16px;
+  margin-top: 18px;
   color: #3a2a12;
+  font-size: 18px;
 }
 
 .legal-page {
@@ -340,13 +345,14 @@ kbd {
 }
 
 .legal-page h2 {
-  margin: 20px 0 6px;
-  font-size: 20px;
+  margin: 22px 0 6px;
+  font-size: 24px;
 }
 
 .legal-page p {
   margin: 0;
   font-family: sans-serif;
+  font-size: 18px;
   line-height: 1.5;
 }
 
@@ -359,6 +365,7 @@ kbd {
 .back-link {
   color: #3a2a12;
   font-family: sans-serif;
+  font-size: 18px;
   cursor: pointer;
 }
 

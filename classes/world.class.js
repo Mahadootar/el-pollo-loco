@@ -180,7 +180,11 @@ class World {
   checkBottleHits() {
     this.throwableObjects.forEach((bottle) => {
       this.level.enemies.forEach((enemy) => {
-        if (bottle.isColliding(enemy) && !enemy.isDead()) {
+        if (
+          bottle.isColliding(enemy) &&
+          !enemy.isDead() &&
+          !bottle.isSplashing
+        ) {
           this.handleBottleHit(bottle, enemy);
         }
       });
@@ -201,8 +205,18 @@ class World {
     } else {
       this.endbossGetHit(enemy);
     }
-    let index = this.throwableObjects.indexOf(bottle);
-    this.throwableObjects.splice(index, 1);
+    this.splashBottle(bottle);
+  }
+
+  /**
+   * Lets the bottle burst and removes it after the splash animation.
+   * @param {ThrowableObject} bottle - The bottle that hit something.
+   */
+  splashBottle(bottle) {
+    bottle.splash();
+    setTimeout(() => {
+      this.throwableObjects = this.throwableObjects.filter((b) => b !== bottle);
+    }, 480);
   }
 
   /**
@@ -223,9 +237,12 @@ class World {
    * Removes bottles that fell out of the screen.
    */
   removeFallenBottles() {
-    this.throwableObjects = this.throwableObjects.filter(
-      (bottle) => bottle.y < 480,
-    );
+    this.throwableObjects.forEach((bottle) => {
+      if (!bottle.isSplashing && bottle.y + bottle.height >= 425) {
+        this.splashBottle(bottle);
+        playSound("bottleBreak");
+      }
+    });
   }
 
   /**

@@ -6,6 +6,7 @@ class Endboss extends MoveableObject {
   height = 500;
   y = -58;
   isActive = false;
+  speed = 2.5;
   offset = {
     top: 100,
     bottom: 20,
@@ -82,14 +83,27 @@ class Endboss extends MoveableObject {
   }
 
   /**
-   * Activates the endboss when Pepe comes close. An active endboss walks to the left.
+   * Activates the endboss towards pepe: to left or to right, depends where pepe is.
    */
   moveEndboss() {
     if (this.world.character.x >= 1500) {
       this.isActive = true;
     }
     if (this.isActive && !this.isDead()) {
-      this.x -= 2.5;
+      this.followCharacter();
+    }
+  }
+
+  /** this function allows the endBoss to follow the character */
+  followCharacter() {
+    let pepeCenter = this.world.character.x + this.world.character.width / 2;
+    let bossCenter = this.x + this.width / 2;
+    if (pepeCenter < bossCenter) {
+      this.moveLeft();
+      this.otherDirection = false;
+    } else {
+      this.moveRight();
+      this.otherDirection = true;
     }
   }
 
@@ -98,7 +112,9 @@ class Endboss extends MoveableObject {
    * @returns {boolean} True if Pepe is near the endboss.
    */
   isNearCharacter() {
-    return this.x - this.world.character.x < 200;
+    let pepeCenter = this.world.character.x + this.world.character.width / 2;
+    let bossCenter = this.x + this.width / 2;
+    return Math.abs(bossCenter - pepeCenter) < 250;
   }
 
   /**

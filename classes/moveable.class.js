@@ -6,6 +6,7 @@ class MoveableObject extends DrawableObject {
   otherDirection = false;
   speedY = 0;
   acceleration = 1;
+  gravityInterval = 1000 / 25;
   energy = 100;
   lastHit = 0;
   offset = {
@@ -17,6 +18,7 @@ class MoveableObject extends DrawableObject {
 
   /**
    * Starts the gravity: the object falls down until it reaches the ground.
+   * How often the gravity is applied is set in gravityInterval (smaller = faster).
    */
   applyGravity() {
     setStoppableInterval(() => {
@@ -24,7 +26,7 @@ class MoveableObject extends DrawableObject {
         this.y -= this.speedY;
         this.speedY -= this.acceleration;
       }
-    }, 1000 / 25);
+    }, this.gravityInterval);
   }
 
   /**

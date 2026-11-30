@@ -7,6 +7,7 @@ class Character extends MoveableObject {
   width = 150;
   world;
   speed = 5;
+  gravityInterval = 1000 / 40;
   offset = {
     top: 120,
     bottom: 10,

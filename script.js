@@ -46,6 +46,7 @@ function init() {
  */
 function startGame() {
   document.getElementById("startScreen").classList.add("d-none");
+  document.getElementById("gameContainer").classList.add("game-running");
   initLevel();
   init();
   backgroundMusic.currentTime = 0;
@@ -70,6 +71,7 @@ function setStoppableInterval(fn, time) {
  * Stops the whole game: all intervals, the drawing loop and all sounds.
  */
 function stopGame() {
+  document.getElementById("gameContainer").classList.remove("game-running");
   intervalIds.forEach((id) => clearInterval(id));
   intervalIds = [];
   if (world) {

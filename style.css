@@ -248,12 +248,13 @@ kbd {
 
 .mobile-controls {
   display: none;
-  position: absolute;
+  position: fixed;
   left: 0;
   right: 0;
-  bottom: 12px;
+  bottom: 16px;
+  z-index: 20;
   justify-content: space-between;
-  padding: 0 12px;
+  padding: 0 16px;
   pointer-events: none;
 }
 
@@ -290,7 +291,7 @@ kbd {
 }
 
 @media (hover: none) and (pointer: coarse) {
-  .mobile-controls {
+  .game-running .mobile-controls {
     display: flex;
   }
 

@@ -88,7 +88,7 @@ class World {
     setStoppableInterval(() => {
       this.checkCollisions();
       this.checkBottleHits();
-      this.removeFallenBottles();
+      this.splashBottlesOnGround();
     }, 1000 / 60);
     setStoppableInterval(() => {
       this.checkThrowableObject();
@@ -240,9 +240,9 @@ class World {
   }
 
   /**
-   * Removes bottles that fell out of the screen.
+   * Lets every bottle burst that reaches the ground.
    */
-  removeFallenBottles() {
+  splashBottlesOnGround() {
     this.throwableObjects.forEach((bottle) => {
       if (!bottle.isSplashing && bottle.y + bottle.height >= 425) {
         this.splashBottle(bottle);

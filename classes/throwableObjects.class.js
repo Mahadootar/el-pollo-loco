@@ -8,8 +8,19 @@ class ThrowableObject extends MoveableObject {
    * @param {number} y - Start position (y).
    * @param {boolean} toLeft - True if the bottle flies to the left.
    */
+
+  IMAGES_ROTATION = [
+    "img/6_salsa_bottle/bottle_rotation/1_bottle_rotation.png",
+    "img/6_salsa_bottle/bottle_rotation/2_bottle_rotation.png",
+    "img/6_salsa_bottle/bottle_rotation/3_bottle_rotation.png",
+    "img/6_salsa_bottle/bottle_rotation/4_bottle_rotation.png",
+  ];
+
   constructor(x, y, toLeft) {
-    super().loadImage("img/6_salsa_bottle/salsa_bottle.png");
+    super().loadImage(
+      "img/6_salsa_bottle/bottle_rotation/1_bottle_rotation.png",
+    );
+    this.loadImages(this.IMAGES_ROTATION);
     this.x = x;
     this.y = y;
     this.toLeft = toLeft;
@@ -31,5 +42,9 @@ class ThrowableObject extends MoveableObject {
         this.x += 5;
       }
     }, 25);
+
+    setInterval(() => {
+      this.playAnimation(this.IMAGES_ROTATION);
+    }, 80);
   }
 }

@@ -231,6 +231,9 @@ window.addEventListener("keydown", (e) => {
   if (name) {
     keyboard[name] = true;
   }
+  if (name == "D" && !e.repeat) {
+    keyboard.throwRequested = true;
+  }
 });
 
 window.addEventListener("keyup", (e) => {
@@ -258,6 +261,7 @@ function bindTouchButtons() {
     button.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       keyboard[name] = true;
+      if (name == "D") keyboard.throwRequested = true;
     });
     ["pointerup", "pointerleave", "pointercancel"].forEach((type) => {
       button.addEventListener(type, () => (keyboard[name] = false));

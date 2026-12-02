@@ -17,7 +17,6 @@ class World {
   totalCoins = this.level.coins.length;
   totalBottles = this.level.bottles.length;
   collectedBottles = 0;
-  wasThrowKeyPressed = false;
 
   /**
    * Creates the world and starts drawing and all checks.
@@ -89,32 +88,33 @@ class World {
       this.checkCollisions();
       this.checkBottleHits();
       this.splashBottlesOnGround();
-    }, 1000 / 60);
-    setStoppableInterval(() => {
       this.checkThrowableObject();
-    }, 200);
+    }, 1000 / 60);
   }
 
   /**
-   * Throws a bottle in the direction Pepe is looking, if D is pressed and he has a bottle.
+   * Throws one bottle for every press of D, if Pepe has a bottle.
+   * The press is remembered in keyboard.throwRequested, so even a very short tap is not lost.
    */
   checkThrowableObject() {
-    if (this.canThrow()) {
-      let toLeft = this.character.otherDirection;
-      let startX = toLeft ? this.character.x : this.character.x + 100;
-      let bottle = new ThrowableObject(startX, this.character.y + 100, toLeft);
-      this.throwableObjects.push(bottle);
-      this.collectedBottles--;
-      this.updateBottleBar();
-      playSound("throw");
+    if (!this.keyboard.throwRequested) return;
+    this.keyboard.throwRequested = false;
+    if (this.collectedBottles > 0 && !this.character.isDead()) {
+      this.throwBottle();
     }
-    this.wasThrowKeyPressed = this.keyboard.D;
   }
 
-  canThrow() {
-    return (
-      this.keyboard.D && this.collectedBottles > 0 && !this.wasThrowKeyPressed
-    );
+  /**
+   * Creates a bottle in front of Pepe and throws it in the direction he is looking.
+   */
+  throwBottle() {
+    let toLeft = this.character.otherDirection;
+    let startX = toLeft ? this.character.x : this.character.x + 100;
+    let bottle = new ThrowableObject(startX, this.character.y + 100, toLeft);
+    this.throwableObjects.push(bottle);
+    this.collectedBottles--;
+    this.updateBottleBar();
+    playSound("throw");
   }
 
   /**

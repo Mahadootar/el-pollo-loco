@@ -79,7 +79,6 @@ class Character extends MoveableObject {
   WALKING_SOUND = new Audio("audio/yarzur_ofc-st3-footstep-sfx-323056.mp3");
   lastActionTime = new Date().getTime();
   slowAnimationTick = 0;
-  hasStomped = false;
 
   /**
    * Loads all images, starts the gravity and the animation.

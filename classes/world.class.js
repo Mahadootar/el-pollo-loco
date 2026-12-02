@@ -121,9 +121,6 @@ class World {
    * Checks if Pepe touches a living enemy.
    */
   checkCollisions() {
-    if (!this.character.isAboveGround()) {
-      this.character.hasStomped = false;
-    }
     this.level.enemies.forEach((enemy) => {
       if (this.character.isColliding(enemy) && !enemy.isDead()) {
         this.handleEnemyCollision(enemy);
@@ -132,12 +129,10 @@ class World {
   }
 
   /**
-   * Pepe kills one chicken when he lands on it. Otherwise he gets hurt.
-   * After a kill, other chickens are ignored until Pepe is back on the ground.
+   * Pepe kills every chicken he lands on from above. Otherwise he gets hurt.
    * @param {MoveableObject} enemy - The enemy Pepe touches.
    */
   handleEnemyCollision(enemy) {
-    if (this.character.hasStomped) return;
     if (
       this.character.isAboveGround() &&
       this.character.speedY < 0 &&
@@ -146,7 +141,6 @@ class World {
       enemy.energy = 0;
       this.removeDeadEnemy(enemy, 1000);
       playSound("chickenDead");
-      this.character.hasStomped = true;
     } else if (!this.character.isHurt()) {
       this.characterGetHit(enemy);
     }

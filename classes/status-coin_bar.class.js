@@ -18,6 +18,7 @@ class StatusCoinBar extends StatusBar {
       40,
       45,
       0,
+      0,
     );
   }
 }

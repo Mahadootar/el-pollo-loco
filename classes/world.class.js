@@ -153,7 +153,7 @@ class World {
   characterGetHit(enemy) {
     let damage = enemy instanceof Endboss ? 20 : 5;
     this.character.hit(damage);
-    this.healthBar.setPercentage(this.character.energy);
+    this.healthBar.setPercentage(this.character.energy, this.character.energy);
     playSound("hurt");
     if (this.character.isDead()) {
       this.gameLost();
@@ -257,6 +257,7 @@ class World {
           playSound("coin");
           this.coinBar.setPercentage(
             (this.collectedCoins / this.totalCoins) * 100,
+            this.collectedCoins,
           );
         }
       });
@@ -285,6 +286,7 @@ class World {
   updateBottleBar() {
     this.bottleBar.setPercentage(
       (this.collectedBottles / this.totalBottles) * 100,
+      this.collectedBottles,
     );
   }
 

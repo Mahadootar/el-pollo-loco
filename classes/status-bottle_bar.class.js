@@ -18,6 +18,7 @@ class StatusBottleBar extends StatusBar {
       40,
       90,
       0,
+      0,
     );
   }
 }

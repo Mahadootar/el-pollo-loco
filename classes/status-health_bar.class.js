@@ -18,6 +18,7 @@ class StatusHealthBar extends StatusBar {
       40,
       0,
       100,
+      100,
     );
   }
 }

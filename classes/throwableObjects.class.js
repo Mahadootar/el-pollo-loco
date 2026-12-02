@@ -21,6 +21,8 @@ class ThrowableObject extends MoveableObject {
   ];
 
   isSplashing = false;
+  speed = 12;
+  gravityInterval = 1000 / 40;
 
   /**
    * Creates the bottle and throws it.
@@ -51,9 +53,9 @@ class ThrowableObject extends MoveableObject {
     setStoppableInterval(() => {
       if (this.isSplashing) return;
       if (this.toLeft) {
-        this.x -= 5;
+        this.x -= this.speed;
       } else {
-        this.x += 5;
+        this.x += this.speed;
       }
     }, 25);
     setStoppableInterval(() => {

@@ -7,10 +7,10 @@ class SmallChicken extends Chicken {
   width = 56;
   height = 50;
   offset = {
-    top: 8,
-    bottom: 8,
-    left: 14,
-    right: 14,
+    top: 5,
+    bottom: 5,
+    left: 7,
+    right: 7,
   };
   IMAGES_WALKING = [
     "img/3_enemies_chicken/chicken_small/1_walk/1_w.png",

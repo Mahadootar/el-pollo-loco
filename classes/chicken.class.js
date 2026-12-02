@@ -6,10 +6,10 @@ class Chicken extends MoveableObject {
   width = 90;
   height = 80;
   offset = {
-    top: 8,
+    top: 5,
     bottom: 8,
-    left: 15,
-    right: 15,
+    left: 4,
+    right: 4,
   };
   IMAGES_WALKING = [
     "img/3_enemies_chicken/chicken_normal/1_walk/1_w.png",

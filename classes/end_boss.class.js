@@ -94,14 +94,18 @@ class Endboss extends MoveableObject {
     }
   }
 
-  /** this function allows the endBoss to follow the character */
+  /**
+   * Walks towards Pepe. If Pepe is close to the middle of the endboss (less than 50 px),
+   * the endboss stands still and does not turn around, so he does not flicker.
+   */
   followCharacter() {
     let pepeCenter = this.world.character.x + this.world.character.width / 2;
     let bossCenter = this.x + this.width / 2;
-    if (pepeCenter < bossCenter) {
+    let distance = pepeCenter - bossCenter;
+    if (distance < -50) {
       this.moveLeft();
       this.otherDirection = false;
-    } else {
+    } else if (distance > 50) {
       this.moveRight();
       this.otherDirection = true;
     }

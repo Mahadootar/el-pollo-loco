@@ -27,7 +27,7 @@ class Chicken extends MoveableObject {
     super().loadImage("img/3_enemies_chicken/chicken_normal/1_walk/1_w.png");
     this.loadImages(this.IMAGES_WALKING);
     this.loadImages(this.DEAD_CHICKEN);
-    this.x = 600 + Math.random() * 600;
+    this.x = 600 + Math.random() * 1300;
     this.speed = 0.5 + Math.random() * 0.5;
     this.animate();
   }

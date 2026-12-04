@@ -38,19 +38,13 @@ function initLevel() {
 }
 
 /**
- * Creates all enemies: 3 normal chickens, 3 small chickens and the endboss.
+ * Creates all enemies: 5 normal chickens, 6 small chickens and the endboss.
  * @returns {MoveableObject[]} All enemies of the level.
  */
 function createEnemies() {
-  return [
-    new Chicken(),
-    new Chicken(),
-    new Chicken(),
-    new SmallChicken(),
-    new SmallChicken(),
-    new SmallChicken(),
-    new Endboss(),
-  ];
+  let chickens = Array.from({ length: 5 }, () => new Chicken());
+  let smallChickens = Array.from({ length: 6 }, () => new SmallChicken());
+  return [...chickens, ...smallChickens, new Endboss()];
 }
 
 /**

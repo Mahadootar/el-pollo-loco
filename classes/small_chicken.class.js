@@ -28,7 +28,7 @@ class SmallChicken extends Chicken {
     this.loadImage("img/3_enemies_chicken/chicken_small/1_walk/1_w.png");
     this.loadImages(this.IMAGES_WALKING);
     this.loadImages(this.DEAD_CHICKEN);
-    this.x = 400 + Math.random() * 1200;
+    this.x = 400 + Math.random() * 1400;
     this.speed = 0.15 + Math.random() * 0.25;
   }
 }

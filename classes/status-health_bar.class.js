@@ -7,14 +7,8 @@ class StatusHealthBar extends StatusBar {
    */
   constructor() {
     super(
-      [
-        "img/7_statusbars/1_statusbar/2_statusbar_health/blue/0.png",
-        "img/7_statusbars/1_statusbar/2_statusbar_health/blue/20.png",
-        "img/7_statusbars/1_statusbar/2_statusbar_health/blue/40.png",
-        "img/7_statusbars/1_statusbar/2_statusbar_health/blue/60.png",
-        "img/7_statusbars/1_statusbar/2_statusbar_health/blue/80.png",
-        "img/7_statusbars/1_statusbar/2_statusbar_health/blue/100.png",
-      ],
+      "img/7_statusbars/3_icons/icon_health.png",
+      "img/7_statusbars/4_bar_elements/statusbar_blue.png",
       40,
       0,
       100,

@@ -12,6 +12,7 @@ body {
   background-repeat: no-repeat;
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-direction: column;
   font-family: "zabars", sans-serif;
 }

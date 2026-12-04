@@ -1,3 +1,18 @@
+/** Icons that are shown on the left of the status bars. */
+const STATUS_ICONS = {
+  health: "img/7_statusbars/3_icons/icon_health.png",
+  coin: "img/7_statusbars/3_icons/icon_coin.png",
+  bottle: "img/7_statusbars/3_icons/icon_salsa_bottle.png",
+  endboss: "img/7_statusbars/3_icons/icon_health_endboss.png",
+};
+
+/** Colored bars that fill the status bars. */
+const STATUS_COLORS = {
+  blue: "img/7_statusbars/4_bar_elements/statusbar_blue.png",
+  green: "img/7_statusbars/4_bar_elements/statusbar_green.png",
+  orange: "img/7_statusbars/4_bar_elements/statusbar_orange.png",
+};
+
 /**
  * The game world. It draws everything, checks all collisions and ends the game.
  */
@@ -8,10 +23,10 @@ class World {
   canvas;
   keyboard;
   camera_x = 0;
-  healthBar = new StatusHealthBar();
-  coinBar = new StatusCoinBar();
-  bottleBar = new StatusBottleBar();
-  endbossBar = new StatusEndbossBar();
+  healthBar = new StatusBar(STATUS_ICONS.health, STATUS_COLORS.blue, 40, 0, 100, 100);
+  coinBar = new StatusBar(STATUS_ICONS.coin, STATUS_COLORS.orange, 40, 45, 0, 0);
+  bottleBar = new StatusBar(STATUS_ICONS.bottle, STATUS_COLORS.green, 40, 90, 0, 0);
+  endbossBar = new StatusBar(STATUS_ICONS.endboss, STATUS_COLORS.orange, 500, 0, 100);
   throwableObjects = [];
   collectedCoins = 0;
   totalCoins = this.level.coins.length;

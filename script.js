@@ -42,9 +42,19 @@ function init() {
 }
 
 /**
+ * Checks if a game is running at the moment.
+ * @returns {boolean} True while a game is running.
+ */
+function isGameRunning() {
+  return document.getElementById("gameContainer").classList.contains("game-running");
+}
+
+/**
  * Hides the start screen, creates the level, starts the game and the music.
+ * Does nothing if a game is already running, so the game can never run twice.
  */
 function startGame() {
+  if (isGameRunning()) return;
   document.getElementById("startScreen").classList.add("d-none");
   document.getElementById("gameContainer").classList.add("game-running");
   initLevel();
@@ -230,6 +240,7 @@ window.addEventListener("keydown", (e) => {
   let name = KEYS[e.keyCode];
   if (name) {
     keyboard[name] = true;
+    e.preventDefault();
   }
   if (name == "D" && !e.repeat) {
     keyboard.throwRequested = true;
@@ -269,8 +280,19 @@ function bindTouchButtons() {
   });
 }
 
+/**
+ * Takes the focus away from every button after a click.
+ * Otherwise the space key (jump) would "click" the focused button again, e.g. start the game twice.
+ */
+function blurButtonsAfterClick() {
+  document.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => button.blur());
+  });
+}
+
 window.addEventListener("DOMContentLoaded", () => {
   bindTouchButtons();
   updateSoundButton();
   closeHelpOnBackdropClick();
+  blurButtonsAfterClick();
 });

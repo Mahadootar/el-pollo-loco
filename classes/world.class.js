@@ -250,7 +250,7 @@ class World {
    * @param {Endboss} endboss - The endboss.
    */
   endbossGetHit(endboss) {
-    endboss.hit(20);
+    endboss.hit(10);
     this.endbossBar.setPercentage(endboss.energy);
     playSound("endbossHit");
     if (endboss.isDead()) {

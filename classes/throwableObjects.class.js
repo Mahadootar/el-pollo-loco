@@ -21,8 +21,8 @@ class ThrowableObject extends MoveableObject {
   ];
 
   isSplashing = false;
-  speed = 12;
-  gravityInterval = 1000 / 40;
+  speed = 8;
+  gravityInterval = 1000 / 35;
 
   /**
    * Creates the bottle and throws it.

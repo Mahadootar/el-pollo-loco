@@ -7,6 +7,7 @@ class Endboss extends MoveableObject {
   y = -58;
   isActive = false;
   speed = 2.5;
+  damage = 25;
   offset = {
     top: 100,
     bottom: 20,

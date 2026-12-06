@@ -32,6 +32,7 @@ class World {
   totalCoins = this.level.coins.length;
   totalBottles = this.level.bottles.length;
   collectedBottles = 0;
+  lastThrowTime = 0;
 
   /**
    * Creates the world and starts drawing and all checks.
@@ -108,21 +109,31 @@ class World {
   }
 
   /**
-   * Throws one bottle for every press of D, if Pepe has a bottle.
+   * Throws one bottle for every press of D, if Pepe has a bottle and the last throw is long enough ago.
    * The press is remembered in keyboard.throwRequested, so even a very short tap is not lost.
    */
   checkThrowableObject() {
     if (!this.keyboard.throwRequested) return;
     this.keyboard.throwRequested = false;
-    if (this.collectedBottles > 0 && !this.character.isDead()) {
+    if (this.collectedBottles > 0 && !this.character.isDead() && this.isThrowReady()) {
       this.throwBottle();
     }
+  }
+
+  /**
+   * Checks if enough time has passed since the last throw (0.8 seconds),
+   * so bottles can not be thrown one after another like from a machine gun.
+   * @returns {boolean} True if Pepe may throw again.
+   */
+  isThrowReady() {
+    return new Date().getTime() - this.lastThrowTime > 800;
   }
 
   /**
    * Creates a bottle in front of Pepe and throws it in the direction he is looking.
    */
   throwBottle() {
+    this.lastThrowTime = new Date().getTime();
     let toLeft = this.character.otherDirection;
     let startX = toLeft ? this.character.x : this.character.x + 100;
     let bottle = new ThrowableObject(startX, this.character.y + 100, toLeft);
@@ -162,12 +173,12 @@ class World {
   }
 
   /**
-   * Pepe loses energy. The endboss hurts more than a chicken.
+   * Pepe loses as much energy as the enemy's damage
+   * (small chicken 10, normal chicken 15, endboss 25).
    * @param {MoveableObject} enemy - The enemy that hits Pepe.
    */
   characterGetHit(enemy) {
-    let damage = enemy instanceof Endboss ? 20 : 5;
-    this.character.hit(damage);
+    this.character.hit(enemy.damage);
     this.healthBar.setPercentage(this.character.energy, this.character.energy);
     playSound("hurt");
     if (this.character.isDead()) {

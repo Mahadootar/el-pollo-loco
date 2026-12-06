@@ -6,6 +6,7 @@ class SmallChicken extends Chicken {
   y = 380;
   width = 56;
   height = 50;
+  damage = 10;
   offset = {
     top: 5,
     bottom: 5,

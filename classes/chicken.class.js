@@ -5,6 +5,7 @@ class Chicken extends MoveableObject {
   y = 355;
   width = 90;
   height = 80;
+  damage = 15;
   offset = {
     top: 5,
     bottom: 8,

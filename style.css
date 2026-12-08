@@ -36,6 +36,14 @@ button {
   height: 480px;
 }
 
+/* The game and the title can not be selected (no blue marking when clicking fast). */
+.game-container,
+h1 {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
 canvas {
   display: block;
   width: 100%;
@@ -455,5 +463,10 @@ kbd {
     height: 100dvh;
     width: auto;
     aspect-ratio: 3 / 2;
+  }
+
+  /* The game already fills the whole height here, so the fullscreen button has no use. */
+  #fullscreenBtn {
+    display: none;
   }
 }

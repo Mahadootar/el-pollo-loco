@@ -227,32 +227,43 @@ function closeHelpOnBackdropClick() {
   });
 }
 
-/** Key code → name of the key in the Keyboard class. */
+/** Physical key (event.code) → name of the key in the Keyboard class. */
 const KEYS = {
-  39: "RIGHT",
-  37: "LEFT",
-  32: "SPACE",
-  38: "UP",
-  68: "D",
+  ArrowRight: "RIGHT",
+  ArrowLeft: "LEFT",
+  Space: "SPACE",
+  ArrowUp: "UP",
+  KeyD: "D",
 };
 
-window.addEventListener("keydown", (e) => {
-  let name = KEYS[e.keyCode];
-  if (name) {
-    keyboard[name] = true;
-    e.preventDefault();
-  }
+/**
+ * Marks a game key as pressed. A new press of D also requests a throw.
+ * The browser's own action for this key (e.g. scrolling) is prevented.
+ * @param {KeyboardEvent} e - The keydown event.
+ */
+function handleKeyDown(e) {
+  let name = KEYS[e.code];
+  if (!name) return;
+  keyboard[name] = true;
+  e.preventDefault();
   if (name == "D" && !e.repeat) {
     keyboard.throwRequested = true;
   }
-});
+}
 
-window.addEventListener("keyup", (e) => {
-  let name = KEYS[e.keyCode];
+/**
+ * Marks a game key as released.
+ * @param {KeyboardEvent} e - The keyup event.
+ */
+function handleKeyUp(e) {
+  let name = KEYS[e.code];
   if (name) {
     keyboard[name] = false;
   }
-});
+}
+
+window.addEventListener("keydown", handleKeyDown);
+window.addEventListener("keyup", handleKeyUp);
 
 /** Id of a touch button → name of the key in the Keyboard class. */
 const TOUCH_BUTTONS = {

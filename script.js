@@ -1,8 +1,14 @@
+/** The canvas element the game is drawn on. */
 let canvas;
+/** The running game world (created new at every game start). */
 let world;
+/** The keys that are pressed at the moment. */
 let keyboard = new Keyboard();
+/** Ids of all running intervals, so stopGame() can stop them. */
 let intervalIds = [];
+/** True if the sound is turned off (saved in localStorage, so it is kept after a reload). */
 let isMuted = localStorage.getItem("muted") === "true";
+/** The music that plays in the background during the game. */
 let backgroundMusic = new Audio(
   "audio/foggysunrise-desert-music-loop-371877.mp3",
 );
@@ -34,6 +40,7 @@ const SOUND_MAX_DURATION = {
   bottleBreak: 1200,
 };
 
+/** All sound effects: name of the sound → Audio object. */
 let sounds = createSounds();
 
 /**

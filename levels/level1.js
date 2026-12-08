@@ -1,5 +1,7 @@
+/** The first level. It is created new with initLevel() at every game start. */
 let level1;
 
+/** Positions [x, y] of the 10 coins in level 1. */
 const COIN_POSITIONS = [
   [400, 280],
   [500, 260],
@@ -13,11 +15,12 @@ const COIN_POSITIONS = [
   [1900, 70],
 ];
 
+/** x positions of the 10 bottles that lie on the ground in level 1. */
 const BOTTLE_POSITIONS = [
   250, 750, 950, 1150, 1230, 1500, 1580, 1700, 1780, 1860,
 ];
 
-/**the background layers*/
+/** Folder names of the background layers, from the back (air) to the front. */
 const BACKGROUND_LAYERS = [
   "air",
   "3_third_layer",

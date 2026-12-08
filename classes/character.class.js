@@ -2,7 +2,7 @@
  * Pepe, the character that is controlled by the player.
  */
 class Character extends MoveableObject {
-  y = 80;
+  y = 130;
   height = 300;
   width = 150;
   world;
@@ -198,14 +198,17 @@ class Character extends MoveableObject {
 
   /**
    * Moves Pepe to the right or to the left, but not out of the level.
+   * If both arrow keys are pressed, the one pressed last wins, so turning around is smooth.
    */
   walk() {
-    let keyboard = this.world.keyboard;
-    if (keyboard.RIGHT && this.x < this.world.level.level_end_x) {
+    let k = this.world.keyboard;
+    let goRight = k.RIGHT && (!k.LEFT || k.lastDirection == "RIGHT");
+    let goLeft = k.LEFT && (!k.RIGHT || k.lastDirection == "LEFT");
+    if (goRight && this.x < this.world.level.level_end_x) {
       this.moveRight();
       this.playWalkingSound();
     }
-    if (keyboard.LEFT && this.x > 0) {
+    if (goLeft && this.x > 0) {
       this.moveLeft();
       this.playWalkingSound();
     }

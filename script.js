@@ -17,7 +17,10 @@ const SOUND_FILES = {
   pickup: ["audio/freesound_community-item-pickup-37089.mp3", 0.5],
   throw: ["audio/denielcz-bamboo-whoosh-429156.mp3", 0.5],
   bottleBreak: ["audio/dragon-studio-glass-breaking-511313.mp3", 0.4],
-  chickenDead: ["audio/freesound_community-chicken-single-alarm-call-6056.mp3", 0.5],
+  chickenDead: [
+    "audio/freesound_community-chicken-single-alarm-call-6056.mp3",
+    0.5,
+  ],
   endbossHit: ["audio/soundzee-angry-chicken-cluck-fx-356746.mp3", 0.6],
   hurt: ["audio/cookiecheese-hurt-sound-531758.mp3", 0.5],
   snoring: ["audio/snoring-331163.mp3", 0.4],
@@ -46,7 +49,9 @@ function init() {
  * @returns {boolean} True while a game is running.
  */
 function isGameRunning() {
-  return document.getElementById("gameContainer").classList.contains("game-running");
+  return document
+    .getElementById("gameContainer")
+    .classList.contains("game-running");
 }
 
 /**
@@ -175,7 +180,9 @@ function toggleFullscreen() {
   if (document.fullscreenElement || document.webkitFullscreenElement) {
     (document.exitFullscreen || document.webkitExitFullscreen).call(document);
   } else {
-    (container.requestFullscreen || container.webkitRequestFullscreen).call(container);
+    (container.requestFullscreen || container.webkitRequestFullscreen).call(
+      container,
+    );
   }
 }
 
@@ -244,9 +251,22 @@ const KEYS = {
 function handleKeyDown(e) {
   let name = KEYS[e.code];
   if (!name) return;
-  keyboard[name] = true;
   e.preventDefault();
-  if (name == "D" && !e.repeat) {
+  pressKey(name, e.repeat);
+}
+
+/**
+ * Marks a key as pressed. Used by the keyboard and by the touch buttons.
+ * Remembers the last arrow key and requests a throw for a new press of D.
+ * @param {string} name - Name of the key in the Keyboard class, e.g. "LEFT".
+ * @param {boolean} [isRepeat] - True if the key is only held down (keyboard auto repeat).
+ */
+function pressKey(name, isRepeat = false) {
+  keyboard[name] = true;
+  if (name == "LEFT" || name == "RIGHT") {
+    keyboard.lastDirection = name;
+  }
+  if (name == "D" && !isRepeat) {
     keyboard.throwRequested = true;
   }
 }
@@ -282,8 +302,7 @@ function bindTouchButtons() {
     button.addEventListener("contextmenu", (e) => e.preventDefault());
     button.addEventListener("pointerdown", (e) => {
       e.preventDefault();
-      keyboard[name] = true;
-      if (name == "D") keyboard.throwRequested = true;
+      pressKey(name);
     });
     ["pointerup", "pointerleave", "pointercancel"].forEach((type) => {
       button.addEventListener(type, () => (keyboard[name] = false));

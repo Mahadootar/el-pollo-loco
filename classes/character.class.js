@@ -100,8 +100,8 @@ class Character extends MoveableObject {
    */
   animate() {
     setStoppableInterval(() => {
-      this.WALKING_SOUND.pause();
       this.moveCharacter();
+      this.updateWalkingSound();
     }, 1000 / 60);
 
     setStoppableInterval(() => {
@@ -206,20 +206,24 @@ class Character extends MoveableObject {
     let goLeft = k.LEFT && (!k.RIGHT || k.lastDirection == "LEFT");
     if (goRight && this.x < this.world.level.level_end_x) {
       this.moveRight();
-      this.playWalkingSound();
     }
     if (goLeft && this.x > 0) {
       this.moveLeft();
-      this.playWalkingSound();
     }
   }
 
   /**
-   * Plays the footstep sound, unless the sound is muted.
+   * Plays the footstep sound while Pepe walks and stops it when he stands still.
+   * play() is only called if the sound is not running yet and pause() only if it is running,
+   * so the sound is not started and stopped 60 times per second (that made the game stutter).
    */
-  playWalkingSound() {
-    if (!isMuted) {
-      this.WALKING_SOUND.play();
+  updateWalkingSound() {
+    let k = this.world.keyboard;
+    let isWalking = (k.RIGHT || k.LEFT) && !this.isDead() && !isMuted;
+    if (isWalking && this.WALKING_SOUND.paused) {
+      this.WALKING_SOUND.play().catch(() => {});
+    } else if (!isWalking && !this.WALKING_SOUND.paused) {
+      this.WALKING_SOUND.pause();
     }
   }
 }

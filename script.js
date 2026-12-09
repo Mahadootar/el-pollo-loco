@@ -302,10 +302,13 @@ const TOUCH_BUTTONS = {
 
 /**
  * Connects the touch buttons with the keyboard, so the game can be played on a phone.
+ * preventDefault() on touchstart stops the browser from checking for gestures (long press,
+ * context menu, double tap). Otherwise the game stops for a moment after the button is pressed.
  */
 function bindTouchButtons() {
   Object.entries(TOUCH_BUTTONS).forEach(([id, name]) => {
     let button = document.getElementById(id);
+    button.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
     button.addEventListener("contextmenu", (e) => e.preventDefault());
     button.addEventListener("pointerdown", (e) => {
       e.preventDefault();

@@ -18,8 +18,27 @@ class DrawableObject {
    * @param {string} path - Path to the image file.
    */
   loadImage(path) {
-    this.img = new Image();
-    this.img.src = path;
+    let img = new Image();
+    img.onload = () => this.prepareImage(path, img);
+    img.src = path;
+    this.img = img;
+  }
+
+  /**
+   * Unpacks (decodes) a loaded image once into an ImageBitmap in the size it is drawn in.
+   * Without this, the browser unpacks the big PNG files only when they are drawn for the
+   * first time - in the middle of the game - and the game stops for a moment (e.g. when Pepe starts walking).
+   * @param {string} path - Path of the image (key in the image cache).
+   * @param {HTMLImageElement} img - The loaded image.
+   */
+  prepareImage(path, img) {
+    let size = { resizeWidth: Math.round(this.width), resizeHeight: Math.round(this.height), resizeQuality: "high" };
+    createImageBitmap(img, size)
+      .then((bitmap) => {
+        if (this.imageCache[path] === img) this.imageCache[path] = bitmap;
+        if (this.img === img) this.img = bitmap;
+      })
+      .catch(() => {});
   }
 
   /**
@@ -59,6 +78,7 @@ class DrawableObject {
   loadImages(arr) {
     arr.forEach((path) => {
       let img = new Image();
+      img.onload = () => this.prepareImage(path, img);
       img.src = path;
       this.imageCache[path] = img;
     });

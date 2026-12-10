@@ -33,6 +33,8 @@ class World {
   totalBottles = this.level.bottles.length;
   collectedBottles = 0;
   lastThrowTime = 0;
+  /** True as soon as the game is won or lost, so it can only end once. */
+  isGameOver = false;
 
   /**
    * Creates the world and starts drawing and all checks.
@@ -144,9 +146,10 @@ class World {
   }
 
   /**
-   * Checks if Pepe touches a living enemy.
+   * Checks if Pepe touches a living enemy. After the end of the game nobody can be hit any more.
    */
   checkCollisions() {
+    if (this.isGameOver) return;
     this.level.enemies.forEach((enemy) => {
       if (this.character.isColliding(enemy) && !enemy.isDead()) {
         this.handleEnemyCollision(enemy);
@@ -377,10 +380,13 @@ class World {
 
   /**
    * Waits a moment, stops the game, plays the end sound and shows the end screen.
+   * Runs only once, even if Pepe is hit again or the game is won and lost at the same time.
    * @param {string} imagePath - Path to the image of the end screen.
    * @param {string} soundName - Name of the sound for the end ("win" or "lose").
    */
   endGame(imagePath, soundName) {
+    if (this.isGameOver) return;
+    this.isGameOver = true;
     setTimeout(() => {
       stopGame();
       playSound(soundName);

@@ -9,25 +9,25 @@
       type="image/png"
       href="img/2_character_pepe/1_idle/idle/I-1.png"
     />
-    <link rel="stylesheet" href="style.css?v=15" />
-    <link rel="stylesheet" href="mobile.css?v=15" />
-    <script src="classes/drawable-object.class.js?v=15"></script>
-    <script src="classes/moveable-object.class.js?v=15"></script>
-    <script src="classes/character.class.js?v=15"></script>
-    <script src="classes/chicken.class.js?v=15"></script>
-    <script src="classes/small-chicken.class.js?v=15"></script>
-    <script src="classes/cloud.class.js?v=15"></script>
-    <script src="classes/background.class.js?v=15"></script>
-    <script src="classes/keyboard.class.js?v=15"></script>
-    <script src="classes/status-bar.class.js?v=15"></script>
-    <script src="classes/world.class.js?v=15"></script>
-    <script src="classes/level.class.js?v=15"></script>
-    <script src="classes/endboss.class.js?v=15"></script>
-    <script src="classes/coins.class.js?v=15"></script>
-    <script src="classes/bottles.class.js?v=15"></script>
-    <script src="classes/throwable-object.class.js?v=15"></script>
-    <script src="levels/level1.js?v=15"></script>
-    <script src="script.js?v=15"></script>
+    <link rel="stylesheet" href="style.css?v=16" />
+    <link rel="stylesheet" href="mobile.css?v=16" />
+    <script src="classes/drawable-object.class.js?v=16"></script>
+    <script src="classes/moveable-object.class.js?v=16"></script>
+    <script src="classes/character.class.js?v=16"></script>
+    <script src="classes/chicken.class.js?v=16"></script>
+    <script src="classes/small-chicken.class.js?v=16"></script>
+    <script src="classes/cloud.class.js?v=16"></script>
+    <script src="classes/background.class.js?v=16"></script>
+    <script src="classes/keyboard.class.js?v=16"></script>
+    <script src="classes/status-bar.class.js?v=16"></script>
+    <script src="classes/world.class.js?v=16"></script>
+    <script src="classes/level.class.js?v=16"></script>
+    <script src="classes/endboss.class.js?v=16"></script>
+    <script src="classes/coins.class.js?v=16"></script>
+    <script src="classes/bottles.class.js?v=16"></script>
+    <script src="classes/throwable-object.class.js?v=16"></script>
+    <script src="levels/level1.js?v=16"></script>
+    <script src="script.js?v=16"></script>
   </head>
   <body>
     <h1>El Pollo Loco</h1>
@@ -114,20 +114,38 @@
 
         <h3>Das Ziel</h3>
         <p>
-          Sammle Coins und Salsa-Flaschen. Besiege das Riesenhuhn am Ende mit 5
+          Sammle Coins und Salsa-Flaschen. Besiege das Riesenhuhn am Ende mit 10
           Flaschen-Treffern. Auf Hühner kannst du springen oder sie mit einer
           Flasche treffen.
         </p>
 
-        <h3>Tastatur</h3>
-        <div class="control"><kbd>←</kbd><kbd>→</kbd><span>Laufen</span></div>
-        <div class="control">
-          <kbd>↑</kbd><kbd>Leertaste</kbd><span>Springen</span>
+        <!-- Shown on computers -->
+        <div class="help-keyboard">
+          <h3>Steuerung</h3>
+          <div class="control"><kbd>←</kbd><kbd>→</kbd><span>Laufen</span></div>
+          <div class="control">
+            <kbd>↑</kbd><kbd>Leertaste</kbd><span>Springen</span>
+          </div>
+          <div class="control"><kbd>D</kbd><span>Flasche werfen</span></div>
         </div>
-        <div class="control"><kbd>D</kbd><span>Flasche werfen</span></div>
 
-        <h3>Handy</h3>
-        <p>◀ ▶ laufen, ▲ springen, Flasche werfen. Spiele im Querformat.</p>
+        <!-- Shown on phones and tablets: the same icons as the touch buttons in the game -->
+        <div class="help-touch">
+          <h3>Steuerung</h3>
+          <div class="control">
+            <span class="touch-icon">◀</span><span class="touch-icon">▶</span>
+            <span>Laufen</span>
+          </div>
+          <div class="control">
+            <span class="touch-icon">▲</span><span>Springen</span>
+          </div>
+          <div class="control">
+            <span class="touch-icon">
+              <img src="img/7_statusbars/3_icons/icon_salsa_bottle.png" alt="Flasche" />
+            </span>
+            <span>Flasche werfen</span>
+          </div>
+        </div>
 
         <a class="help-impressum" href="impressum.html">Impressum</a>
       </div>

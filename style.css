@@ -259,6 +259,29 @@ kbd {
   box-shadow: 0 3px 0 #999;
 }
 
+/* Round icons that look like the touch buttons in the game (only shown on touch devices, see mobile.css) */
+.help-touch {
+  display: none;
+}
+
+.touch-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #6b5233;
+  color: white;
+  font-size: 18px;
+}
+
+.touch-icon img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+}
+
 /* ---------- Impressum: Link und eigene Seite ---------- */
 
 .impressum-link,

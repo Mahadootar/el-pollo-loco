@@ -54,6 +54,15 @@
   #fullscreenBtn {
     display: none;
   }
+
+  /* The help shows the touch buttons instead of the keyboard keys. */
+  .help-keyboard {
+    display: none;
+  }
+
+  .help-touch {
+    display: block;
+  }
 }
 
 /* ---------- Hinweis im Hochformat: "Gerät drehen" ---------- */

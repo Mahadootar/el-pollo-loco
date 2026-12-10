@@ -48,8 +48,8 @@ class DrawableObject {
   draw(ctx) {
     try {
       ctx.drawImage(this.img, this.x, this.y, this.width, this.height);
-    } catch (e) {
-      console.warn("Image could not be drawn:", this.img?.src, e);
+    } catch {
+      // The image is not loaded or broken: it is simply not drawn this time.
     }
   }
 

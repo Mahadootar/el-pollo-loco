@@ -57,8 +57,8 @@ class StatusBar extends DrawableObject {
       this.drawBar(ctx);
       ctx.drawImage(this.icon, this.x - 6, this.y, this.height, this.height);
       this.drawLabel(ctx);
-    } catch (e) {
-      console.warn("Status bar could not be drawn:", e);
+    } catch {
+      // An image of the bar is not loaded or broken: the bar is simply not drawn this time.
     }
   }
 

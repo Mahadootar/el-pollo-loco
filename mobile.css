@@ -1,0 +1,145 @@
+/* Rules for phones, tablets and small screens (loaded after style.css, so these rules win). */
+
+/* ---------- Touch-Buttons fürs Handy ---------- */
+
+.mobile-controls {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  z-index: 20;
+  justify-content: space-between;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.mobile-group {
+  display: flex;
+  gap: 12px;
+}
+
+.mobile-btn {
+  pointer-events: auto;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.35);
+  color: white;
+  font-size: 24px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: pointer;
+}
+
+.mobile-btn:active {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.mobile-btn img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .game-running .mobile-controls {
+    display: flex;
+  }
+
+  #fullscreenBtn {
+    display: none;
+  }
+}
+
+/* ---------- Hinweis im Hochformat: "Gerät drehen" ---------- */
+
+.rotate-screen {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2000;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: rgba(0, 0, 0, 0.9);
+  color: white;
+  font-size: 24px;
+  text-align: center;
+}
+
+.rotate-icon {
+  font-size: 72px;
+  animation: rotate-phone 2s ease-in-out infinite;
+}
+
+@keyframes rotate-phone {
+  0%,
+  30% {
+    transform: rotate(0deg);
+  }
+  60%,
+  100% {
+    transform: rotate(90deg);
+  }
+}
+
+@media (orientation: portrait) and (hover: none) and (pointer: coarse) {
+  .rotate-screen {
+    display: flex;
+  }
+}
+
+/* ---------- Handy hochkant (schmaler Bildschirm) ---------- */
+
+@media only screen and (max-width: 760px) {
+  .game-container {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .game-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+}
+
+/* ---------- Handy quer (niedriger Bildschirm) ---------- */
+
+@media only screen and (max-height: 600px) {
+  h1 {
+    display: none;
+  }
+
+  .legal-page h1 {
+    display: block;
+  }
+
+  /* As big as possible, but never wider than the screen (width = 1.5 x height) */
+  .game-container {
+    width: min(100vw, 150vh);
+    width: min(100vw, 150dvh);
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  /* The game already fills the whole height here, so the fullscreen button has no use. */
+  #fullscreenBtn {
+    display: none;
+  }
+}

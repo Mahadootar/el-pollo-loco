@@ -64,24 +64,25 @@ The game runs in the browser, no installation is needed.
 el-pollo-loco/
 ├── index.html            # game page: canvas, start/end screen, help dialog, touch buttons
 ├── impressum.html        # legal notice (example data)
-├── style.css             # layout, buttons, dialog, fullscreen and mobile styles
+├── style.css             # layout, buttons, dialog, fullscreen
+├── mobile.css            # touch buttons, "turn your device" hint, small screens
 ├── script.js             # start/restart, keyboard, touch buttons, sounds, fullscreen
 ├── levels/level1.js      # enemies, coins and bottles of level 1
 ├── classes/              # one class per file
 │   ├── drawable-object.class.js   # everything that can be drawn
-│   ├── moveable.class.js          # movement, gravity, damage, collision
+│   ├── moveable-object.class.js   # movement, gravity, damage, collision
 │   ├── character.class.js         # Pepe (walk, jump, hurt, idle, sleep, dead)
 │   ├── chicken.class.js
-│   ├── end_boss.class.js          # alert, walk, attack, hurt, dead
-│   ├── throwableObjects.class.js  # thrown bottle
+│   ├── small-chicken.class.js
+│   ├── endboss.class.js           # alert, walk, attack, hurt, dead
+│   ├── throwable-object.class.js  # thrown bottle
 │   ├── bottles.class.js           # bottle on the ground
 │   ├── coins.class.js
 │   ├── cloud.class.js
 │   ├── background.class.js
 │   ├── keyboard.class.js
 │   ├── level.class.js
-│   ├── status-bar.class.js        # base class of all status bars
-│   ├── status-*_bar.class.js      # health, coin, bottle and endboss bar
+│   ├── status-bar.class.js        # health, coin, bottle and endboss bar
 │   └── world.class.js             # draws the game, checks collisions, ends the game
 ├── img/                  # images
 ├── audio/                # music and sound effects

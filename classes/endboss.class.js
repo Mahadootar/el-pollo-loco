@@ -123,19 +123,29 @@ class Endboss extends MoveableObject {
   }
 
   /**
-   * Chooses the right animation: dead, hurt, attack, walking or alert.
+   * Plays the animation that fits the current state of the endboss.
    */
   playEndbossAnimation() {
-    if (this.isDead()) {
-      this.playAnimation(this.IMAGES_DEAD);
-    } else if (this.isHurt()) {
-      this.playAnimation(this.IMAGES_HURT);
-    } else if (this.isActive && this.isNearCharacter()) {
-      this.playAnimation(this.IMAGES_ATTACK);
-    } else if (this.isActive) {
-      this.playAnimation(this.IMAGES_WALKING);
-    } else {
-      this.playAnimation(this.IMAGES_ALERT);
+    this.playAnimation(this.getEndbossImages());
+  }
+
+  /**
+   * Chooses the images for the current state: dead, hurt, attack, walking or alert.
+   * switch (true) takes the first case that is true, so the order is important (like if / else if).
+   * @returns {string[]} Paths of the animation images.
+   */
+  getEndbossImages() {
+    switch (true) {
+      case this.isDead():
+        return this.IMAGES_DEAD;
+      case this.isHurt():
+        return this.IMAGES_HURT;
+      case this.isActive && this.isNearCharacter():
+        return this.IMAGES_ATTACK;
+      case this.isActive:
+        return this.IMAGES_WALKING;
+      default:
+        return this.IMAGES_ALERT;
     }
   }
 }
